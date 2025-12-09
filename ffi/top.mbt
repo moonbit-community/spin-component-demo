@@ -73,21 +73,27 @@ pub extern "wasm" fn f32_to_i64(value : Float) -> Int64 =
   #|(func (param f32) (result i64) local.get 0 f32.convert_i64_s)
 
 ///|
-extern "wasm" fn malloc_inline(size : Int) -> Int =
-  #|(func (param i32) (result i32) local.get 0 call $moonbit.malloc)
+// extern "wasm" fn malloc_inline(size : Int) -> Int =
+//   #|(func (param i32) (result i32) local.get 0 call $moonbit.malloc)
 
 ///|
 pub fn malloc(size : Int) -> Int {
   let words = size / 4 + 1
-  let address = malloc_inline(8 + words * 4)
+  let total_size = 8 + words * 4
+  let address = total_size
   store32(address, 1)
   store32(address + 4, (words << 8) | 246)
   address + 8
 }
 
 ///|
-pub extern "wasm" fn free(position : Int) =
-  #|(func (param i32) local.get 0 i32.const 8 i32.sub call $moonbit.decref)
+// pub extern "wasm" fn free(position : Int) =
+//   #|(func (param i32) local.get 0 i32.const 8 i32.sub call $moonbit.decref)
+
+///|
+pub fn free(_position : Int) -> Unit {
+  // No-op implementation for wasm_gc backend
+}
 
 ///|
 extern "wasm" fn copy(dest : Int, src : Int, len : Int) =
@@ -221,7 +227,7 @@ pub fn cabi_realloc(
   src_offset : Int,
   src_size : Int,
   _dst_alignment : Int,
-  dst_size : Int
+  dst_size : Int,
 ) -> Int {
   // malloc
   if src_offset == 0 && src_size == 0 {
