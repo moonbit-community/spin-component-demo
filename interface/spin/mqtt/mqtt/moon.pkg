@@ -1,0 +1,7 @@
+import {
+  "moonbit-community/spin_imports/async-core",
+}
+
+warnings = "-44"
+
+supported_targets = "wasm"

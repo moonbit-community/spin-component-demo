@@ -1,5 +1,13 @@
-package peter-jerry-ye:spin-imports;
+package moonbit-community:spin-imports;
 
+// Latest Spin service interfaces in spin:up/platform@4.1.0.
 world imports {
-  include fermyon:spin/platform@2.0.0;
+  import spin:key-value/key-value@3.0.0;
+  import spin:mqtt/mqtt@3.0.0;
+  import spin:mysql/mysql@3.0.0;
+  import spin:postgres/postgres@4.2.0;
+  import spin:redis/redis@3.0.0;
+  import spin:sqlite/sqlite@3.1.0;
+  import spin:variables/variables@3.0.0;
+  import fermyon:spin/llm@2.0.0;
 }

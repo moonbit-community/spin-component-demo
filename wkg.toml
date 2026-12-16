@@ -1,0 +1,9 @@
+[overrides]
+"spin:key-value" = { path = "_build/spin-4.3.1/wit/deps/spin-key-value@3.0.0" }
+"spin:mqtt" = { path = "_build/spin-4.3.1/wit/deps/spin-mqtt@3.0.0" }
+"spin:mysql" = { path = "_build/spin-4.3.1/wit/deps/spin-mysql@3.0.0" }
+"spin:postgres" = { path = "_build/spin-4.3.1/wit/deps/spin-postgres@4.2.0" }
+"spin:redis" = { path = "_build/spin-4.3.1/wit/deps/spin-redis@3.0.0" }
+"spin:sqlite" = { path = "_build/spin-4.3.1/wit/deps/spin-sqlite@3.1.0" }
+"spin:variables" = { path = "_build/spin-4.3.1/wit/deps/spin-variables@3.0.0" }
+"fermyon:spin" = { path = "_build/llm" }

@@ -1,0 +1,9 @@
+import {
+  "moonbit-community/spin_imports/async-core",
+}
+
+// wit-bindgen emits unused lifting helpers for streams and futures.
+
+warnings = "-1-44"
+
+supported_targets = "wasm"
