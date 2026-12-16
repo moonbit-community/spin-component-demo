@@ -1,0 +1,73 @@
+diff --git a/wit/deps/spin@2.0.0/llm.wit b/_build/spin-wit/llm.wit
+index ffed09c..bcb59b8 100644
+--- a/wit/deps/spin@2.0.0/llm.wit
++++ b/_build/spin-wit/llm.wit
+@@ -13 +13 @@ interface llm {
+-		repeat-penalty: float32,
++		repeat-penalty: f32,
+@@ -17 +17 @@ interface llm {
+-		temperature: float32,
++		temperature: f32,
+@@ -21 +21 @@ interface llm {
+-		top-p: float32
++		top-p: f32
+@@ -60 +60 @@ interface llm {
+-		embeddings: list<list<float32>>,
++		embeddings: list<list<f32>>,
+diff --git a/wit/deps/spin@2.0.0/rdbms-types.wit b/_build/spin-wit/rdbms-types.wit
+index 64f3e59..aff2e96 100644
+--- a/wit/deps/spin@2.0.0/rdbms-types.wit
++++ b/_build/spin-wit/rdbms-types.wit
+@@ -40,2 +40,2 @@ interface rdbms-types {
+-      floating32(float32),
+-      floating64(float64),
++      floating32(f32),
++      floating64(f64),
+@@ -59,2 +59,2 @@ interface rdbms-types {
+-      floating32(float32),
+-      floating64(float64),
++      floating32(f32),
++      floating64(f64),
+diff --git a/wit/deps/spin@2.0.0/sqlite.wit b/_build/spin-wit/sqlite.wit
+index 8a5ab2d..d82f2d9 100644
+--- a/wit/deps/spin@2.0.0/sqlite.wit
++++ b/_build/spin-wit/sqlite.wit
+@@ -45 +45 @@ interface sqlite {
+-    real(float64),
++    real(f64),
+diff --git a/wit/deps/spin@2.0.0/world.wit b/_build/spin-wit/world.wit
+index b16e429..5badf56 100644
+--- a/wit/deps/spin@2.0.0/world.wit
++++ b/_build/spin-wit/world.wit
+@@ -2,14 +1,0 @@ package fermyon:spin@2.0.0;
+-
+-/// The full world of a guest targeting an http-trigger
+-world http-trigger {
+-  include platform;
+-  export wasi:http/incoming-handler@0.2.0;
+-}
+-
+-/// Like `http-trigger`, but using WASI 0.2.0-rc-2023-10-18
+-world http-trigger-rc20231018 {
+-  include platform-rc20231018;
+-  export wasi:http/incoming-handler@0.2.0-rc-2023-10-18;
+-}
+-
+-/// The imports needed for a guest to run on a Spin host
+@@ -17,16 +2,0 @@ world platform {
+-  include wasi:cli/imports@0.2.0;
+-  import wasi:http/outgoing-handler@0.2.0;
+-  import llm;
+-  import redis;
+-  import mqtt;
+-  import postgres;
+-  import mysql;
+-  import sqlite;
+-  import key-value;
+-  import variables;
+-}
+-
+-/// Like `platform`, but using WASI 0.2.0-rc-2023-10-18
+-world platform-rc20231018 {
+-  include wasi:cli/reactor@0.2.0-rc-2023-10-18;
+-  import wasi:http/outgoing-handler@0.2.0-rc-2023-10-18;
