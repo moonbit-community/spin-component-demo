@@ -1,0 +1,74 @@
+// Generated file, DON'T EDIT IT
+package "moonbit-community/spin_imports/interface/spin/redis/redis"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Error_ {
+  InvalidAddress
+  TooManyConnections
+  TypeError
+  Other(String)
+}
+#deprecated
+pub fn Error_::equal(Self, Self) -> Bool
+#deprecated
+pub fn Error_::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn Error_::to_repr(Self) -> @debug.Repr
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Connection(Int32)
+pub async fn Connection::del(Self, Array[String]) -> Result[UInt32, Error_]
+pub fn Connection::drop(Self) -> Unit
+#deprecated
+pub fn Connection::equal(Self, Self) -> Bool
+pub async fn Connection::execute(Self, String, Array[RedisParameter]) -> Result[Array[RedisResult], Error_]
+pub async fn Connection::get(Self, String) -> Result[FixedArray[Byte]?, Error_]
+pub async fn Connection::incr(Self, String) -> Result[Int64, Error_]
+#deprecated
+pub fn Connection::not_equal(Self, Self) -> Bool
+pub async fn Connection::open(String) -> Result[Self, Error_]
+pub async fn Connection::publish(Self, String, FixedArray[Byte]) -> Result[Unit, Error_]
+pub async fn Connection::sadd(Self, String, Array[String]) -> Result[UInt32, Error_]
+pub async fn Connection::set(Self, String, FixedArray[Byte]) -> Result[Unit, Error_]
+pub async fn Connection::smembers(Self, String) -> Result[Array[String], Error_]
+pub async fn Connection::srem(Self, String, Array[String]) -> Result[UInt32, Error_]
+#deprecated
+pub fn Connection::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RedisParameter {
+  Int64(Int64)
+  Binary(FixedArray[Byte])
+}
+#deprecated
+pub fn RedisParameter::equal(Self, Self) -> Bool
+#deprecated
+pub fn RedisParameter::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn RedisParameter::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RedisResult {
+  Nil
+  Status(String)
+  Int64(Int64)
+  Binary(FixedArray[Byte])
+}
+#deprecated
+pub fn RedisResult::equal(Self, Self) -> Bool
+#deprecated
+pub fn RedisResult::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn RedisResult::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

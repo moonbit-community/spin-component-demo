@@ -1,0 +1,45 @@
+// Generated file, DON'T EDIT IT
+package "moonbit-community/spin_imports/interface/spin/key-value/key-value"
+
+import {
+  "moonbit-community/spin_imports/async-core",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Error_ {
+  StoreTableFull
+  NoSuchStore
+  AccessDenied
+  Other(String)
+}
+#deprecated
+pub fn Error_::equal(Self, Self) -> Bool
+#deprecated
+pub fn Error_::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn Error_::to_repr(Self) -> @debug.Repr
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Store(Int32)
+pub async fn Store::delete(Self, String) -> Result[Unit, Error_]
+pub fn Store::drop(Self) -> Unit
+#deprecated
+pub fn Store::equal(Self, Self) -> Bool
+pub async fn Store::exists(Self, String) -> Result[Bool, Error_]
+pub async fn Store::get(Self, String) -> Result[FixedArray[Byte]?, Error_]
+pub async fn Store::get_keys(Self) -> (@async-core.Stream[String], @async-core.Future[Result[Unit, Error_]])
+#deprecated
+pub fn Store::not_equal(Self, Self) -> Bool
+pub async fn Store::open(String) -> Result[Self, Error_]
+pub async fn Store::set(Self, String, FixedArray[Byte]) -> Result[Unit, Error_]
+#deprecated
+pub fn Store::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

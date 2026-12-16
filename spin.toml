@@ -1,0 +1,21 @@
+spin_manifest_version = 2
+
+[application]
+name = "spin-greeting"
+version = "0.1.0"
+
+[variables]
+recipient = { default = "MoonBit" }
+
+[[trigger.http]]
+route = "/..."
+component = "greeting"
+
+[component.greeting]
+source = "_build/greeting.wasm"
+
+[component.greeting.variables]
+recipient = "{{ recipient }}"
+
+[component.greeting.build]
+command = "just build"

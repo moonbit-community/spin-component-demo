@@ -1,0 +1,245 @@
+// Generated file, DON'T EDIT IT
+package "moonbit-community/spin_imports/interface/spin/postgres/postgres"
+
+import {
+  "moonbit-community/spin_imports/async-core",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Error_ {
+  ConnectionFailed(String)
+  BadParameter(String)
+  QueryFailed(QueryError)
+  ValueConversionFailed(String)
+  Other(String)
+}
+#deprecated
+pub fn Error_::equal(Self, Self) -> Bool
+#deprecated
+pub fn Error_::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn Error_::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) suberror QueryError {
+  Text(String)
+  DbError(DbError)
+}
+#deprecated
+pub fn QueryError::equal(Self, Self) -> Bool
+#deprecated
+pub fn QueryError::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn QueryError::to_repr(Self) -> @debug.Repr
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Column {
+  name : String
+  data_type : DbDataType
+}
+#deprecated
+pub fn Column::equal(Self, Self) -> Bool
+#deprecated
+pub fn Column::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn Column::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Connection(Int32)
+pub fn Connection::drop(Self) -> Unit
+#deprecated
+pub fn Connection::equal(Self, Self) -> Bool
+pub fn Connection::execute(Self, String, Array[ParameterValue]) -> Result[UInt64, Error_]
+pub async fn Connection::execute_async(Self, String, Array[ParameterValue]) -> Result[UInt64, Error_]
+#deprecated
+pub fn Connection::not_equal(Self, Self) -> Bool
+pub fn Connection::open(String) -> Result[Self, Error_]
+pub async fn Connection::open_async(String) -> Result[Self, Error_]
+pub fn Connection::query(Self, String, Array[ParameterValue]) -> Result[RowSet, Error_]
+pub async fn Connection::query_async(Self, String, Array[ParameterValue]) -> Result[(Array[Column], @async-core.Stream[Array[DbValue]], @async-core.Future[Result[Unit, Error_]]), Error_]
+#deprecated
+pub fn Connection::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ConnectionBuilder(Int32)
+pub fn ConnectionBuilder::build(Self) -> Result[Connection, Error_]
+pub async fn ConnectionBuilder::build_async(Self) -> Result[Connection, Error_]
+pub fn ConnectionBuilder::connection_builder(String) -> Self
+pub fn ConnectionBuilder::drop(Self) -> Unit
+#deprecated
+pub fn ConnectionBuilder::equal(Self, Self) -> Bool
+#deprecated
+pub fn ConnectionBuilder::not_equal(Self, Self) -> Bool
+pub fn ConnectionBuilder::set_ca_root(Self, String) -> Result[Unit, Error_]
+#deprecated
+pub fn ConnectionBuilder::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DbDataType {
+  Boolean
+  Int8
+  Int16
+  Int32
+  Int64
+  Floating32
+  Floating64
+  Str
+  Binary
+  Date
+  Time
+  Datetime
+  Timestamp
+  Uuid
+  Jsonb
+  Decimal
+  RangeInt32
+  RangeInt64
+  RangeDecimal
+  ArrayInt32
+  ArrayInt64
+  ArrayDecimal
+  ArrayStr
+  Interval
+  Other(String)
+}
+#deprecated
+pub fn DbDataType::equal(Self, Self) -> Bool
+#deprecated
+pub fn DbDataType::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn DbDataType::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DbError {
+  as_text : String
+  severity : String
+  code : String
+  message : String
+  detail : String?
+  extras : Array[(String, String)]
+}
+#deprecated
+pub fn DbError::equal(Self, Self) -> Bool
+#deprecated
+pub fn DbError::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn DbError::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DbValue {
+  Boolean(Bool)
+  Int8(Int32)
+  Int16(Int32)
+  Int32(Int32)
+  Int64(Int64)
+  Floating32(Float)
+  Floating64(Double)
+  Str(String)
+  Binary(FixedArray[Byte])
+  Date((Int32, Byte, Byte))
+  Time((Byte, Byte, Byte, UInt32))
+  Datetime((Int32, Byte, Byte, Byte, Byte, Byte, UInt32))
+  Timestamp(Int64)
+  Uuid(String)
+  Jsonb(FixedArray[Byte])
+  Decimal(String)
+  RangeInt32(((Int32, RangeBoundKind)?, (Int32, RangeBoundKind)?))
+  RangeInt64(((Int64, RangeBoundKind)?, (Int64, RangeBoundKind)?))
+  RangeDecimal(((String, RangeBoundKind)?, (String, RangeBoundKind)?))
+  ArrayInt32(Array[Int32?])
+  ArrayInt64(Array[Int64?])
+  ArrayDecimal(Array[String?])
+  ArrayStr(Array[String?])
+  Interval(Interval)
+  DbNull
+  Unsupported(FixedArray[Byte])
+}
+#deprecated
+pub fn DbValue::equal(Self, Self) -> Bool
+#deprecated
+pub fn DbValue::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn DbValue::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Interval {
+  micros : Int64
+  days : Int32
+  months : Int32
+}
+#deprecated
+pub fn Interval::equal(Self, Self) -> Bool
+#deprecated
+pub fn Interval::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn Interval::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ParameterValue {
+  Boolean(Bool)
+  Int8(Int32)
+  Int16(Int32)
+  Int32(Int32)
+  Int64(Int64)
+  Floating32(Float)
+  Floating64(Double)
+  Str(String)
+  Binary(FixedArray[Byte])
+  Date((Int32, Byte, Byte))
+  Time((Byte, Byte, Byte, UInt32))
+  Datetime((Int32, Byte, Byte, Byte, Byte, Byte, UInt32))
+  Timestamp(Int64)
+  Uuid(String)
+  Jsonb(FixedArray[Byte])
+  Decimal(String)
+  RangeInt32(((Int32, RangeBoundKind)?, (Int32, RangeBoundKind)?))
+  RangeInt64(((Int64, RangeBoundKind)?, (Int64, RangeBoundKind)?))
+  RangeDecimal(((String, RangeBoundKind)?, (String, RangeBoundKind)?))
+  ArrayInt32(Array[Int32?])
+  ArrayInt64(Array[Int64?])
+  ArrayDecimal(Array[String?])
+  ArrayStr(Array[String?])
+  Interval(Interval)
+  DbNull
+}
+#deprecated
+pub fn ParameterValue::equal(Self, Self) -> Bool
+#deprecated
+pub fn ParameterValue::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn ParameterValue::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RangeBoundKind {
+  INCLUSIVE
+  EXCLUSIVE
+}
+#deprecated
+pub fn RangeBoundKind::equal(Self, Self) -> Bool
+pub fn RangeBoundKind::from(Int32) -> Self
+#deprecated
+pub fn RangeBoundKind::not_equal(Self, Self) -> Bool
+pub fn RangeBoundKind::ordinal(Self) -> Int32
+#deprecated
+pub fn RangeBoundKind::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RowSet {
+  columns : Array[Column]
+  rows : Array[Array[DbValue]]
+}
+#deprecated
+pub fn RowSet::equal(Self, Self) -> Bool
+#deprecated
+pub fn RowSet::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn RowSet::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

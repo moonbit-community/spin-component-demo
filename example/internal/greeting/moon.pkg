@@ -1,0 +1,5 @@
+import {
+  "moonbit-community/spin_imports/interface/spin/variables/variables",
+}
+
+supported_targets = "wasm"

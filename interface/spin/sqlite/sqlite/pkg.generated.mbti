@@ -1,0 +1,86 @@
+// Generated file, DON'T EDIT IT
+package "moonbit-community/spin_imports/interface/spin/sqlite/sqlite"
+
+import {
+  "moonbit-community/spin_imports/async-core",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Error_ {
+  NoSuchDatabase
+  AccessDenied
+  InvalidConnection
+  DatabaseFull
+  Io(String)
+}
+#deprecated
+pub fn Error_::equal(Self, Self) -> Bool
+#deprecated
+pub fn Error_::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn Error_::to_repr(Self) -> @debug.Repr
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Connection(Int32)
+pub fn Connection::changes(Self) -> UInt64
+pub async fn Connection::changes_async(Self) -> UInt64
+pub fn Connection::drop(Self) -> Unit
+#deprecated
+pub fn Connection::equal(Self, Self) -> Bool
+pub fn Connection::execute(Self, String, Array[Value]) -> Result[QueryResult, Error_]
+pub async fn Connection::execute_async(Self, String, Array[Value]) -> Result[(Array[String], @async-core.Stream[RowResult], @async-core.Future[Result[Unit, Error_]]), Error_]
+pub fn Connection::last_insert_rowid(Self) -> Int64
+pub async fn Connection::last_insert_rowid_async(Self) -> Int64
+#deprecated
+pub fn Connection::not_equal(Self, Self) -> Bool
+pub fn Connection::open(String) -> Result[Self, Error_]
+pub async fn Connection::open_async(String) -> Result[Self, Error_]
+#deprecated
+pub fn Connection::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct QueryResult {
+  columns : Array[String]
+  rows : Array[RowResult]
+}
+#deprecated
+pub fn QueryResult::equal(Self, Self) -> Bool
+#deprecated
+pub fn QueryResult::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn QueryResult::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RowResult {
+  values : Array[Value]
+}
+#deprecated
+pub fn RowResult::equal(Self, Self) -> Bool
+#deprecated
+pub fn RowResult::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn RowResult::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Value {
+  Integer(Int64)
+  Real(Double)
+  Text(String)
+  Blob(FixedArray[Byte])
+  Null
+}
+#deprecated
+pub fn Value::equal(Self, Self) -> Bool
+#deprecated
+pub fn Value::not_equal(Self, Self) -> Bool
+#deprecated
+pub fn Value::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

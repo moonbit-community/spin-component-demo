@@ -1,0 +1,8 @@
+import {
+  "moonbit-community/spin_imports/async-core",
+  "moonbit-community/spin_imports/interface/wasi/http/types",
+  "moonbit-community/spin_imports/example/internal/greeting",
+  "moonbitlang/core/encoding/utf8",
+}
+
+supported_targets = "wasm"

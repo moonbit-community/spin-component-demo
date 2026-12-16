@@ -1,5 +1,0 @@
-import {
-  "moonbit-community/spin_imports/interface/fermyon/spin/rdbmsTypes" @rdbms-types,
-}
-
-warnings = "-78"

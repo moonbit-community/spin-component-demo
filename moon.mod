@@ -4,10 +4,10 @@ version = "0.1.2"
 
 readme = "README.md"
 
-repository = "https://github.com/moonbit-community/spin-imports"
+repository = "https://github.com/moonbit-community/spin-component-demo"
 
 license = "Apache-2.0"
 
-description = "Experimental Wasm imports for fermyon:spin@2.0.0"
+description = "MoonBit Wasm bindings for Spin 4.3.1 services"
 
 preferred_target = "wasm"

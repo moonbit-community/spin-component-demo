@@ -1,0 +1,6 @@
+package example:greeting;
+
+world greeting {
+  import spin:variables/variables@3.0.0;
+  export wasi:http/handler@0.3.3;
+}
